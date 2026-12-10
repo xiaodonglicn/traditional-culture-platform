@@ -1031,22 +1031,24 @@
         /* 新增：静心引导（冥想计时器） */
         /* ========================================================= */
         .meditation-container {
-            max-width: 600px;
+            --med-gap: 24px;
+            max-width: 680px;
             margin: 0 auto;
+            padding: 4px 8px 12px;
             text-align: center;
         }
 
         .meditation-timer {
-            font-size: 72px;
+            font-size: 68px;
             font-weight: 300;
             color: #4a3728;
             font-family: 'Georgia', serif;
             letter-spacing: 4px;
-            padding: 30px 0 10px;
+            padding: 36px 0 18px;
             background: #fdfaf7;
             border-radius: 20px;
             border: 2px solid #e8ddd0;
-            margin-bottom: 20px;
+            margin-bottom: 28px;
         }
 
         .meditation-timer .timer-label {
@@ -1055,20 +1057,20 @@
             color: #8b7a6a;
             letter-spacing: 2px;
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 10px;
             font-family: 'Segoe UI', 'PingFang SC', sans-serif;
         }
 
         .meditation-controls {
             display: flex;
-            gap: 14px;
+            gap: 12px 14px;
             flex-wrap: wrap;
             justify-content: center;
             margin: 16px 0 20px;
         }
 
         .meditation-controls button {
-            padding: 10px 28px;
+            padding: 11px 24px;
             border: none;
             border-radius: 30px;
             font-size: 15px;
@@ -1079,6 +1081,7 @@
         }
 
         .meditation-controls .btn-start {
+            margin-left: 14px;
             background: linear-gradient(145deg, #5a7a4a, #3d5a32);
             color: #fff;
         }
@@ -1105,7 +1108,7 @@
             background: #f0ece6;
             color: #5a3e2b;
             font-size: 13px;
-            padding: 10px 18px;
+            padding: 9px 16px;
             min-width: 60px;
         }
 
@@ -1121,8 +1124,8 @@
         .meditation-guide {
             background: #f8f4f0;
             border-radius: 14px;
-            padding: 20px 24px;
-            margin-top: 16px;
+            padding: 22px 28px;
+            margin-top: var(--med-gap);
             min-height: 80px;
             display: flex;
             align-items: center;
@@ -1138,7 +1141,7 @@
         .meditation-music {
             background: #f8f4f0;
             border-radius: 14px;
-            margin-top: 18px;
+            margin-top: var(--med-gap);
             overflow: hidden;
             transition: all 0.3s ease;
         }
@@ -1148,7 +1151,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 12px 18px;
+            padding: 14px 20px;
             cursor: pointer;
             user-select: none;
             transition: background 0.25s;
@@ -1159,8 +1162,8 @@
         }
 
         .music-bar .bar-icon {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             background: #e8ddd0;
             color: #5a3e2b;
@@ -1212,7 +1215,7 @@
             min-width: 0;
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 4px;
         }
 
         .music-bar .bar-title {
@@ -1234,8 +1237,8 @@
 
         /* 播放/暂停按钮 */
         .music-bar .bar-play {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             border: none;
             background: #8b6b4d;
@@ -1524,7 +1527,7 @@
 
         @media (max-width: 480px) {
             .meditation-music {
-                padding: 14px 14px;
+                padding: 0;
             }
             .meditation-music .music-volume input[type="range"] {
                 width: 64px;
@@ -4184,7 +4187,7 @@
             .season-grid { grid-template-columns: 1fr; }
             main { padding: 10px 8px; }
             .fortune-card { padding: 20px 16px; }
-            .meditation-timer { font-size: 48px; }
+            .meditation-timer { font-size: 48px; padding: 24px 0 14px; }
             .daily-sign-card .sign-original { font-size: 22px; }
             .daily-sign-card { padding: 28px 20px; }
             .daoname-options { grid-template-columns: 1fr; }
@@ -4214,8 +4217,8 @@
             /* ===== 静心引导：道磬 ===== */
             .daoqing-wrap {
                 flex-direction: column;
-                gap: 10px;
-                padding: 14px 14px 12px;
+                gap: 16px;
+                padding: 18px 16px;
             }
             .daoqing-right {
                 width: 100%;
@@ -4369,11 +4372,15 @@
                 flex-direction: column;
                 text-align: center;
             }
+            .meditation-controls { gap: 10px; }
             .meditation-controls button {
                 padding: 8px 16px;
                 font-size: 13px;
                 min-width: 60px;
             }
+            .meditation-controls .btn-preset { flex: 1 1 40%; }
+            .meditation-controls .btn-start,
+            .meditation-controls .btn-reset { flex: 1 1 45%; margin-left: 0; }
             .meditation-timer {
                 font-size: 40px;
             }
@@ -9161,14 +9168,14 @@
         /* 静心引导：道磬（紧凑版） */
         /* ========================================================= */
         .daoqing-wrap {
-            margin-top: 18px;
+            margin-top: var(--med-gap);
             background: linear-gradient(145deg, #fdfaf7, #f5ede6);
             border: 1px solid #e8ddd0;
             border-radius: 14px;
-            padding: 14px 16px 12px;
+            padding: 20px 22px 18px;
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 24px;
             transition: all 0.3s;
         }
 
@@ -9191,8 +9198,8 @@
 
         .daoqing-stage {
             position: relative;
-            width: 110px;
-            height: 110px;
+            width: 120px;
+            height: 120px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -9300,7 +9307,7 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 12px;
             min-width: 0;
         }
 
@@ -9316,7 +9323,7 @@
         .daoqing-meta {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
@@ -9363,8 +9370,8 @@
         @media (max-width: 600px) {
             .daoqing-wrap {
                 flex-direction: column;
-                gap: 10px;
-                padding: 14px 14px 12px;
+                gap: 16px;
+                padding: 18px 16px;
             }
             .daoqing-right {
                 width: 100%;
@@ -10600,7 +10607,7 @@
                         <p class="daoqing-tip">道家以磬通神、净心。轻敲一声，余音袅袅，杂念自消。</p>
                     </div>
                 </div>
-                <p style="margin-top:14px;font-size:13px;color:#9a8b7a;text-align:center;">道家曰：「致虚极，守静笃。」静坐片刻，心神自明。</p>
+                <p style="margin-top:var(--med-gap);font-size:13px;color:#9a8b7a;text-align:center;">道家曰：「致虚极，守静笃。」静坐片刻，心神自明。</p>
             </div>
         </section>
 
