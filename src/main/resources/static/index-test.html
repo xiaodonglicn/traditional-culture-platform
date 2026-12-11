@@ -316,6 +316,7 @@
             font-size: 14px;
             font-weight: 500;
             color: var(--c-ink-muted2);
+            text-decoration: none;
             cursor: pointer;
             transition: all 0.25s ease;
             white-space: nowrap;
@@ -336,41 +337,6 @@
             background: var(--c-accent-dark);
             color: #fff;
         }
-
-        /* ===== 主题切换：右上角褐/青双点 ===== */
-        .theme-switch {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            margin-left: 10px;
-            padding: 5px 10px;
-            border-radius: 30px;
-            background: rgba(255, 255, 255, 0.5);
-            border: 1px solid rgba(var(--c-accent-rgb), 0.18);
-        }
-        .theme-dot {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-            cursor: pointer;
-            padding: 0;
-            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-        }
-        .theme-dot:hover { transform: scale(1.15); }
-        .theme-dot-warm {
-            background: linear-gradient(145deg, var(--c-accent-soft), var(--c-accent-mid));
-        }
-        .theme-dot-cool {
-            background: linear-gradient(145deg, #9fbacb, #6b8fa6);
-        }
-        .theme-dot.active {
-            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 4px currentColor;
-            border-color: var(--c-accent-dark);
-        }
-        .theme-dot-cool.active { border-color: #4a6b80; }
-        /* header 里的副本默认隐藏，仅移动端显示 */
-        .theme-switch-mobile { display: none; }
 
         /* ----- 下拉菜单（PC端水墨典雅版） ----- */
         .nav-dropdown {
@@ -4176,10 +4142,6 @@
                 background: rgba(var(--c-accent-rgb), 0.10);
             }
 
-            /* 移动端：header 里的主题切换显示，抽屉里的隐藏 */
-            .theme-switch-mobile { display: inline-flex; }
-            #mainNav .theme-switch { display: none; }
-
             /* ===== 抽屉导航：卷轴展开 + 宣纸质感 ===== */
             nav {
                 position: fixed;
@@ -5017,6 +4979,105 @@
             padding: 4px 16px;
             border-radius: 30px;
             font-size: 13px;
+        }
+
+        /* ===== 设置弹窗（复用详情弹窗基础样式） ===== */
+        .settings-modal-content {
+            max-width: 560px;
+            padding: 34px 32px 28px;
+        }
+        .settings-modal-content .parable-modal-icon {
+            font-size: 46px;
+            margin-bottom: 4px;
+        }
+        .settings-theme-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .settings-theme-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 14px;
+            border: 2px solid var(--c-border);
+            border-radius: 14px;
+            background: var(--c-paper);
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: all 0.25s ease;
+        }
+        .settings-theme-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--c-accent-light);
+        }
+        .settings-theme-card.active {
+            border-color: var(--c-accent);
+            background: var(--c-panel);
+            box-shadow: 0 0 0 3px rgba(var(--c-accent-rgb), 0.12);
+        }
+        .settings-theme-preview {
+            display: flex;
+            height: 44px;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid var(--c-border);
+        }
+        .settings-theme-preview span:nth-child(1) { flex: 3; }
+        .settings-theme-preview span:nth-child(2) { flex: 4; }
+        .settings-theme-preview span:nth-child(3) { flex: 3; }
+        .preview-warm span:nth-child(1) { background: #e8e0d8; }
+        .preview-warm span:nth-child(2) { background: #fdfaf7; }
+        .preview-warm span:nth-child(3) { background: #8b6b4d; }
+        .preview-cool span:nth-child(1) { background: #dce7ee; }
+        .preview-cool span:nth-child(2) { background: #f8fcff; }
+        .preview-cool span:nth-child(3) { background: #4a6b80; }
+        .settings-theme-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--c-ink);
+        }
+        .settings-theme-desc {
+            font-size: 12px;
+            color: var(--c-text-muted);
+            line-height: 1.6;
+        }
+        .settings-theme-check {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            font-size: 16px;
+            color: var(--c-accent);
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+        .settings-theme-card.active .settings-theme-check { opacity: 1; }
+        .settings-about {
+            font-size: 14px;
+            line-height: 1.85;
+            color: var(--c-ink);
+            background: var(--c-body-soft);
+            border-radius: 12px;
+            padding: 14px 18px;
+            border-left: 3px solid var(--c-accent-light);
+        }
+        .settings-about p { margin-bottom: 8px; }
+        .about-version {
+            font-size: 13px;
+            color: var(--c-accent-dark);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .about-compliance {
+            font-size: 12px;
+            color: var(--c-text-muted);
+            line-height: 1.8;
+        }
+        @media (max-width: 520px) {
+            .settings-modal-content { padding: 28px 18px 22px; }
+            .settings-theme-options { grid-template-columns: 1fr; }
         }
 
         /* ----- 空状态 ----- */
@@ -9977,6 +10038,8 @@
 
             .home-quote .quote-source {
                 font-size: 11px;
+                text-align: right;
+                transform: none;   /* 覆盖 PC 端右移，避免引用被推出画卷 */
             }
 
             /* 印章：右下角缩小 */
@@ -10067,12 +10130,6 @@
                 <img src="images/jxg4.png" alt="静心阁" class="logo-banner">
             </div>
 
-            <!-- 移动端：主题切换（放 header 里，抽屉收起时也始终可见） -->
-            <div class="theme-switch theme-switch-mobile" title="切换山水主题">
-                <button class="theme-dot theme-dot-warm" data-theme="warm" aria-label="淡褐主题" title="淡褐山水"></button>
-                <button class="theme-dot theme-dot-cool" data-theme="cool" aria-label="花青主题" title="花青山水"></button>
-            </div>
-
             <!-- 移动端汉堡按钮 -->
             <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
                 <i class="fas fa-bars"></i>
@@ -10151,11 +10208,10 @@
                 </div>
             </div>
 
-            <!-- 主题切换：褐 / 青 -->
-            <div class="theme-switch" id="themeSwitch" title="切换山水主题">
-                <button class="theme-dot theme-dot-warm active" data-theme="warm" aria-label="淡褐主题" title="淡褐山水"></button>
-                <button class="theme-dot theme-dot-cool" data-theme="cool" aria-label="花青主题" title="花青山水"></button>
-            </div>
+            <!-- 设置：打开设置弹窗 -->
+            <a class="nav-group-title nav-settings-link" id="settingsTrigger" href="#">
+                <span class="nav-icon">⚙️</span> 设置
+            </a>
         </nav>
 
     </div>
@@ -11321,6 +11377,48 @@
         </div>
 
         <div class="parable-modal-tags" id="parableModalTags"></div>
+    </div>
+</div>
+
+<!-- 设置弹窗 -->
+<div class="parable-modal settings-modal" id="settingsModal">
+    <div class="parable-modal-content settings-modal-content">
+        <button class="parable-modal-close" id="settingsModalClose" aria-label="关闭设置">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="parable-modal-icon">⚙️</div>
+        <div class="parable-modal-title">设置</div>
+        <div class="parable-modal-source">调整静心阁的外观与使用偏好，更改立即生效</div>
+
+        <div class="parable-section">
+            <div class="parable-section-title">🎨 主题外观</div>
+            <div class="settings-theme-options" id="settingsThemeOptions">
+                <button class="settings-theme-card active" type="button" data-theme="warm">
+                    <span class="settings-theme-check"><i class="fas fa-check"></i></span>
+                    <span class="settings-theme-preview preview-warm"><span></span><span></span><span></span></span>
+                    <span class="settings-theme-name">淡褐</span>
+                    <span class="settings-theme-desc">暖褐山水 · 米色纸卷</span>
+                </button>
+                <button class="settings-theme-card" type="button" data-theme="cool">
+                    <span class="settings-theme-check"><i class="fas fa-check"></i></span>
+                    <span class="settings-theme-preview preview-cool"><span></span><span></span><span></span></span>
+                    <span class="settings-theme-name">花青</span>
+                    <span class="settings-theme-desc">花青山水 · 冷青纸卷</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="parable-section">
+            <div class="parable-section-title">ℹ️ 关于静心阁</div>
+            <div class="settings-about">
+                <p>静心阁是一处收录道家智慧、五行学说、二十四节气、中药本草、茶道养生与每日签卦的传统文化空间，愿你在浏览与静坐之间，得片刻清明。</p>
+                <div class="about-version">版本 v2.1.5</div>
+                <div class="about-compliance">
+                    本站内容仅供传统文化学习与个人修身参考，不构成医疗诊断、治疗建议、投资建议或宗教指导。
+                    用户偏好仅保存在本地浏览器，本站不收集或上传个人信息。
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -17987,22 +18085,19 @@
     // 6a. 导航：Tab 切换 + 分组下拉 + 移动端抽屉
     // =============================================================
 
-    // ----- 主题切换：淡褐 / 花青（桌面 + 移动两份按钮同步） -----
-    (function initThemeSwitch() {
-        const dots = document.querySelectorAll('.theme-dot');
-        if (!dots.length) return;
-        function applyTheme(theme) {
-            const cool = theme === 'cool';
-            document.body.classList.toggle('theme-cool', cool);
-            dots.forEach(d => d.classList.toggle('active', d.dataset.theme === theme));
-            try { localStorage.setItem('jingxin-theme', theme); } catch (e) {}
-        }
+    // ----- 主题切换：淡褐 / 花青（设置弹窗内选择） -----
+    function applyTheme(theme) {
+        const cool = theme === 'cool';
+        document.body.classList.toggle('theme-cool', cool);
+        document.querySelectorAll('.settings-theme-card').forEach(card => {
+            card.classList.toggle('active', card.dataset.theme === theme);
+        });
+        try { localStorage.setItem('jingxin-theme', theme); } catch (e) {}
+    }
+    (function initTheme() {
         let saved = 'warm';
         try { saved = localStorage.getItem('jingxin-theme') || 'warm'; } catch (e) {}
         applyTheme(saved);
-        dots.forEach(d => d.addEventListener('click', function () {
-            applyTheme(this.dataset.theme);
-        }));
     })();
 
     const mainNav = document.getElementById('mainNav');
@@ -18236,6 +18331,45 @@
             e.stopPropagation();
             switchTab('home');
             if (isMobileNav()) closeMobileNav();
+        });
+    });
+
+    // ----- 设置弹窗 -----
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsTrigger = document.getElementById('settingsTrigger');
+    function openSettingsModal() {
+        if (!settingsModal) return;
+        settingsModal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeSettingsModal() {
+        if (!settingsModal) return;
+        settingsModal.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+    if (settingsTrigger) {
+        settingsTrigger.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (isMobileNav()) closeMobileNav();
+            openSettingsModal();
+        });
+    }
+    if (settingsModal) {
+        settingsModal.addEventListener('click', function (e) {
+            if (e.target === settingsModal) closeSettingsModal();
+        });
+        const settingsClose = document.getElementById('settingsModalClose');
+        if (settingsClose) settingsClose.addEventListener('click', closeSettingsModal);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && settingsModal.classList.contains('show')) {
+                closeSettingsModal();
+            }
+        });
+    }
+    document.querySelectorAll('.settings-theme-card').forEach(card => {
+        card.addEventListener('click', function () {
+            applyTheme(this.dataset.theme);
         });
     });
 
